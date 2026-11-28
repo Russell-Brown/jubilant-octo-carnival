@@ -1,43 +1,52 @@
 public class Node
 {
-    public getValue()
-    {
+    private HurricaneRowData value;
+    private Node prev;
+    private Node next;
 
+    public Node(HurricaneRowData v)
+    {
+        this.value = v;
     }
 
-    public hasNext()
+    public HurricaneRowData getValue()
     {
-
+        return this.value;
     }
 
-    public setNext()
+    public boolean hasNext()
     {
-
+        return this.next != null;
     }
 
-    public getNext()
+    public void setNext(Node n)
     {
-
+        this.next = n;
     }
 
-    public hasPrevious()
+    public Node getNext()
     {
-
+        return this.next;
     }
 
-    public setPrevious()
+    public boolean hasPrevious()
     {
-
+        return this.prev != null;
     }
 
-    public getPrevious()
+    public void setPrevious(Node n)
     {
+        this.prev = n;
+    }
 
+    public Node getPrevious()
+    {
+        return this.prev;
     }
 
     @Override
-    public toString()
+    public String toString()
     {
-
+        return value.toString();
     }
 }
