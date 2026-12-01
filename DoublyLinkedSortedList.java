@@ -1,3 +1,4 @@
+//TODO needs more comments
 public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
 {
     private Node head;
@@ -12,6 +13,8 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
 
     public int size() { return size; }
 
+    //Checks if head exists, if not, sets new node as the head. If it does,
+    // sorts through the linkedlist and inserts the new node in order.
     @Override
     public void insert(HurricaneRowData newValue)
     {
@@ -53,6 +56,7 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
         }
     }
 
+    //Removes a node and relinks the node ahead and node before the removed node.
     @Override
     public Node remove(HurricaneRowData toRemove)
     {
@@ -82,6 +86,7 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
         return current;
     }
 
+    //Cycles through entire linked list and appends each to a returned string
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder();
@@ -91,6 +96,7 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
         return sb.toString();
     }
 
+    //Test to make sure that the remove() is working properly.
     public static boolean testRemoveRelinksNeighbors() {
         DoublyLinkedSortedList list = new DoublyLinkedSortedList();
         HurricaneRowData low = new HurricaneRowData(1990, 90, 8, 3, 1);
@@ -122,6 +128,7 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
         return list.remove(mid) == null;
     }
 
+    //test to make sure insert is sorting properly.
     public static boolean testInsertKeepsSorted()
     {
         DoublyLinkedSortedList list = new DoublyLinkedSortedList();
@@ -148,6 +155,7 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
         return current == list.getLast();
     }
 
+    //Cycles through the list and returns true if the handed value is present.
     public boolean contains(HurricaneRowData value)
     {
         for (Node n = head; n != null; n = n.getNext()) {
@@ -158,6 +166,7 @@ public class DoublyLinkedSortedList implements DoublyLinkedSortedListInterface
         return false;
     }
 
+    //Same as above, but returns the node containing the searched value.
     public Node getByValue(HurricaneRowData value)
     {
         if (contains(value)) {
